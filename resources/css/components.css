@@ -1,0 +1,446 @@
+/* ==========================================================================
+   CampusCue — component stylesheet
+   Dashboard, tasks, notes and the focus timer.
+   ========================================================================== */
+
+/* ============================ Dashboard ============================ */
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.stat-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.stat-icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+}
+.stat-icon svg {
+  width: 22px;
+  height: 22px;
+}
+.icon-primary {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+.icon-success {
+  background: var(--success-soft);
+  color: var(--success);
+}
+.icon-warning {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+.stat-body {
+  display: flex;
+  flex-direction: column;
+}
+.stat-value {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+.stat-label {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.dashboard-lower {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 16px;
+}
+.summary-text {
+  margin-bottom: 14px;
+  font-size: 13px;
+}
+
+.progress {
+  height: 9px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+.progress-bar {
+  height: 100%;
+  width: 0;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--primary), var(--success));
+  transition: width 320ms ease;
+}
+
+.summary-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+.chip svg {
+  width: 14px;
+  height: 14px;
+}
+
+.mini-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.mini-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 6px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+}
+.mini-item + .mini-item {
+  border-top: 1px solid var(--border);
+}
+.mini-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--warning);
+  flex-shrink: 0;
+}
+.mini-item.done {
+  color: var(--text-muted);
+}
+.mini-item.done .mini-dot {
+  background: var(--success);
+}
+.mini-item.done .mini-title {
+  text-decoration: line-through;
+}
+.mini-title {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mini-empty {
+  padding: 10px 6px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* ============================ Tasks ============================ */
+.filters {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 16px;
+  border-radius: var(--radius-sm);
+  background: var(--surface-2);
+}
+.filter {
+  padding: 7px 14px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: background var(--transition), color var(--transition);
+}
+.filter:hover {
+  color: var(--text);
+}
+.filter.active {
+  background: var(--surface);
+  color: var(--primary);
+  box-shadow: var(--shadow-sm);
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.task-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 13px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  transition: border-color var(--transition), background var(--transition);
+  animation: fade-in 180ms ease;
+}
+.task-item:hover {
+  border-color: var(--primary);
+}
+
+.task-check {
+  display: grid;
+  place-items: center;
+  width: 21px;
+  height: 21px;
+  margin-top: 1px;
+  flex-shrink: 0;
+  border: 2px solid var(--border);
+  border-radius: 6px;
+  background: transparent;
+  color: transparent;
+  transition: background var(--transition), border-color var(--transition),
+    color var(--transition);
+}
+.task-check svg {
+  width: 13px;
+  height: 13px;
+}
+.task-check:hover {
+  border-color: var(--primary);
+}
+.task-check.checked {
+  background: var(--success);
+  border-color: var(--success);
+  color: #fff;
+}
+
+.task-main {
+  flex: 1;
+  min-width: 0;
+}
+.task-title {
+  font-size: 13.8px;
+  font-weight: 600;
+  word-break: break-word;
+}
+.task-desc {
+  margin-top: 2px;
+  font-size: 12.5px;
+  color: var(--text-muted);
+  word-break: break-word;
+}
+.task-meta {
+  margin-top: 5px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+.task-item.completed .task-title {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+.task-actions {
+  display: flex;
+  gap: 2px;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+.task-item:hover .task-actions,
+.task-item:focus-within .task-actions {
+  opacity: 1;
+}
+.task-actions .icon-btn {
+  width: 30px;
+  height: 30px;
+}
+
+/* ============================ Notes ============================ */
+.notes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(238px, 1fr));
+  gap: 16px;
+}
+
+.note-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 168px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--transition), box-shadow var(--transition);
+  animation: fade-in 180ms ease;
+}
+.note-card:focus-within {
+  border-color: var(--primary);
+  box-shadow: var(--shadow);
+}
+
+.note-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.note-title {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 6px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+}
+.note-title::placeholder {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+.note-body {
+  flex: 1;
+  min-height: 84px;
+  padding: 4px 6px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text);
+  font-size: 12.8px;
+  line-height: 1.55;
+  resize: none;
+}
+.note-title:focus,
+.note-body:focus {
+  outline: none;
+  background: var(--surface-2);
+  box-shadow: none;
+  border-color: transparent;
+}
+.note-actions {
+  display: flex;
+  gap: 2px;
+}
+.note-actions .icon-btn {
+  width: 28px;
+  height: 28px;
+}
+.note-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 10px;
+  padding-top: 9px;
+  border-top: 1px solid var(--border);
+  font-size: 11px;
+}
+.save-status {
+  color: var(--success);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+.save-status.visible {
+  opacity: 1;
+}
+
+/* ============================ Focus timer ============================ */
+.focus-card {
+  max-width: 480px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  padding: 26px;
+}
+
+.mode-switch {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-2);
+}
+.mode {
+  padding: 8px 18px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+  transition: background var(--transition), color var(--transition);
+}
+.mode.active {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+
+.timer-wrap {
+  position: relative;
+  width: 230px;
+  height: 230px;
+}
+.timer-ring {
+  width: 230px;
+  height: 230px;
+  transform: rotate(-90deg);
+}
+.ring-bg {
+  fill: none;
+  stroke: var(--surface-2);
+  stroke-width: 12;
+}
+.ring-fg {
+  fill: none;
+  stroke: var(--primary);
+  stroke-width: 12;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.35s linear, stroke 0.3s ease;
+}
+.timer-wrap.break .ring-fg {
+  stroke: var(--success);
+}
+
+.timer-display {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.timer-time {
+  font-size: 46px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+.timer-label {
+  font-size: 12.5px;
+}
+
+.timer-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.focus-stats {
+  font-size: 12.5px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 720px) {
+  .stat-grid {
+    grid-template-columns: 1fr;
+  }
+  .dashboard-lower {
+    grid-template-columns: 1fr;
+  }
+}
